@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Riffle • Shuffle replay</title>
+<style>
+*{box-sizing:border-box}body{background:#0a191a;color:#f5f4e9;font:16px/1.5 system-ui;margin:0}main{margin:auto;max-width:1000px;padding:24px 5%}nav,.bar,.cards,.keys{display:flex;align-items:center;gap:14px;flex-wrap:wrap}nav,.bar{justify-content:space-between}nav{border-bottom:1px solid #304346;padding-bottom:18px}strong{font:700 27px Georgia}a,summary{color:#a8efce;cursor:pointer}h1{font:normal clamp(34px,5vw,58px)/1.03 Georgia;letter-spacing:-.035em;margin:28px 0 10px}p{color:#b8cbc6;margin:10px 0 22px}section{background:#112729;border:1px solid #304746;border-radius:20px;padding:20px;margin:16px 0}button,select{cursor:pointer;background:#203b3b;color:white;border:1px solid #496160;padding:10px 14px;border-radius:9px;font:inherit}button:hover{border-color:#a8efce}#play{background:#b3f7ce;color:#102628}input{width:100%;accent-color:#a8efce;margin:18px 0}.cards{justify-content:space-around;text-align:center;margin:20px auto;gap:5px}.cards div{color:#b9cec9;font-size:13px}.cards b{display:block;background:ivory;color:#142728;border-radius:9px;font:600 clamp(22px,4vw,38px)/1.9 Georgia;margin:6px auto;width:clamp(55px,13vw,104px)}b.red{color:#b63236}b.hit{outline:3px solid #60dda0;outline-offset:2px}.keys{justify-content:space-between;font-weight:600}svg{width:100%;display:block;margin-top:15px}small{color:#abc2bc}summary{padding:12px 0}#strip{display:grid;grid-template-columns:repeat(13,1fr);gap:4px}#strip button{padding:6px 0;font-size:14px}#strip .yes{background:#a8efce;color:#102628}#strip [aria-current=true]{outline:2px solid #f6be68}footer{margin:30px 0} @media(max-width:550px){main{padding:14px}section{padding:12px}.keys{font-size:13px}#strip{grid-template-columns:repeat(7,1fr)}}
+</style>
+<main>
+<nav><strong>♠ Riffle</strong><a href="lab.html">Prediction lab ↗</a><a href="https://github.com/pbansal05/riffle">GitHub ↗</a></nav>
+<h1>How much order survives a shuffle?</h1>
+<p>Two real decks. One rule. After each reveal, find the next undealt card in the original order, wrapping around at the end.</p>
+<div class="bar"><select id="trial" aria-label="Experiment"><option value="1">04 · Rule fixed in advance</option><option value="0">03 · Exploratory</option></select><span id="status" aria-live="polite"></span></div>
+<section>
+<div class="cards" id="faces"></div>
+<div class="bar"><button id="play">▶ Replay</button><button id="half">Halfway</button><button id="end">Finish</button><span id="step"></span></div>
+<input id="pos" aria-label="Cards revealed" type="range" min="1" max="52" value="52">
+<div id="strip"></div><small>Green marks exact successor hits. Select a card to jump to its reveal.</small>
+</section>
+<section>
+<div class="bar"><strong>Exact hits</strong><small>Running total by reveal</small></div>
+<svg id="chart" viewBox="0 0 620 198" role="img" aria-label="Cumulative exact hits by reveal"></svg>
+<div class="keys" id="keys"></div>
+<p><small>Shading shows the central 95% range at each step for random guesses among unseen cards. The final card is forced for adaptive rules.</small></p>
+<details><summary>How the comparison works</summary>
+<p>The blind list was fixed from video before any reveals. Its only hit in each trial was a bottom card visible during handling. The successor starts with the same first guess. The two-packet rule splits the starting order in half, advances each half past its latest reveal and picks from the longer half, favoring the first in ties. We added this comparison after both trials.</p>
+<p>Trial 3 informed the rule. Trial 4 tested it on one more mixed shuffle by the same person. Both require a known starting order and every reveal. These results do not establish camera accuracy or performance on randomized decks.</p></details>
+</section>
+<footer><a href="blackjack.html">Explore the blackjack simulator →</a></footer>
+</main>
+<script src="replay.js"></script>
+<script>
+const el=id=>document.getElementById(id);
+const card=c=>(c[0]==='T'?'10':c[0])+({H:'♥',D:'♦',S:'♠',C:'♣'})[c[1]];
+const series={pick:['Successor','#a8efce'],packet:['Two packets','#f6be68'],blind:['Blind','#ff9298'],expected:['Random','#bdb5ff']};
+let timer;
+function draw(){
+ const rows=replay(trials[el('trial').value]), n=+el('pos').value, r=rows[n-1];
+ el('status').textContent=r.pick===r.card?'✓ Exact match':'Miss';
+ el('step').textContent=n+' / 52';
+ el('faces').innerHTML=Object.entries({blind:'Blind',packet:'Two packets',pick:'Successor',card:'Actual'}).map(([k,l])=>'<div>'+l+'<b class="'+('HD'.includes(r[k][1])?'red ':'')+(k!=='card'&&r[k]===r.card?'hit':'')+'">'+card(r[k])+'</b></div>').join('');
+ el('strip').innerHTML=rows.map((v,i)=>'<button aria-label="Reveal '+(i+1)+'" aria-current="'+(i===n-1)+'" class="'+(i<n&&v.pick===v.card?'yes':'')+'" data-n="'+(i+1)+'">'+(i<n?card(v.card):'·')+'</button>').join('');
+ const pt=(i,y)=>(32+11*i)+','+(172-5*y);
+ let svg=[0,10,20,30].map(y=>'<path d="M'+pt(0,y)+'h572" stroke="#345052"/><text x="2" y="'+(176-5*y)+'" fill="white">'+y+'</text>').join('');
+ for(const i of [1,13,26,39,52])svg+='<text x="'+(25+11*i)+'" y="194" fill="white">'+i+'</text>';
+ svg+='<polygon fill="#bdb5ff33" points="'+rows.map((v,i)=>pt(i+1,v.hi)).concat(rows.map((v,i)=>pt(i+1,v.lo)).reverse()).join(' ')+'"/>';
+ el('keys').innerHTML=Object.entries(series).map(([k,[label,color]])=>{
+   let hits=0;
+   const points=rows.slice(0,n).map((v,i)=>pt(i+1,k==='expected'?v.expected:(hits+=Number(v[k]===v.card))));
+   svg+='<polyline fill="none" stroke-width="3" stroke="'+color+'" points="32,172 '+points.join(' ')+'"/>';
+   return '<span style="color:'+color+'">'+label+' '+(k==='expected'?r.expected.toFixed(2):hits)+'</span>';
+ }).join('');
+ el('chart').innerHTML=svg;
+}
+function stop(){clearInterval(timer);timer=null;el('play').textContent='▶ Replay'}
+function go(n){stop();el('pos').value=n;draw()}
+el('play').onclick=()=>{
+ if(timer)return stop();
+ if(+el('pos').value===52)go(1);
+ el('play').textContent='Pause';
+ timer=setInterval(()=>{el('pos').stepUp();draw();if(+el('pos').value===52)stop()},450);
+};
+el('strip').onclick=e=>{if(e.target.dataset.n)go(e.target.dataset.n)};
+el('half').onclick=()=>go(26);
+el('end').onclick=()=>go(52);
+el('trial').onchange=el('pos').oninput=()=>go(el('pos').value);
+draw();
+</script></html>
