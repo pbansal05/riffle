@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Riffle • Blackjack lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#182e2b;font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--green:#076654;--line:#dadfd9;--muted:#566963;--red:#b73e33;font-variant-numeric:tabular-nums}
+main,header{width:min(1130px,94%);margin:auto}header,.row,.between,.tabs,.piles,.cards,.actions,.metric,.bar,.legend,.log{display:flex;align-items:center;gap:10px}.between,header{justify-content:space-between}header{padding:21px 0;border-bottom:1px solid #d3d8d1}.brand{font:italic bold 32px Georgia;letter-spacing:-1.6px}.logo{width:37px;height:38px;position:relative;margin-right:3px}.logo:before,.logo:after{position:absolute;content:"";width:23px;height:31px;background:#83baa4;transform:rotate(-19deg);top:3px;left:2px;border-radius:5px}.logo:after{content:"♠";background:#095747;left:11px;top:2px;transform:rotate(10deg);color:white;text-align:center;font:20px/32px Georgia;border:2px solid #f5f4ef}
+h1,h2,h3,p{margin:0}h1{font:normal clamp(30px,4.5vw,46px)/1.08 Georgia;letter-spacing:-1.6px}h2{font-size:19px;letter-spacing:-.5px}h3{font-size:15px}.eyebrow,.muted,small,label{color:var(--muted)}.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase}.intro{margin:28px 0 22px;flex-wrap:wrap}.intro p{margin-top:8px}.tabs{padding:4px;background:#e5e9e3;border-radius:11px;gap:2px}button,input,select,textarea{font:inherit;color:inherit;border:1px solid #cad4ce;border-radius:8px;background:#fff;padding:9px 12px;min-width:0}button{cursor:pointer;font-weight:600;font-size:14px}button:hover{border-color:#0a6655;background:#edf5ef}button:disabled{opacity:.45;cursor:default}button.primary,.tabs .on{background:var(--green);color:white;border-color:var(--green)}button.primary:hover{background:#064d41}.tabs button{border:0;background:transparent}.sm{padding:6px 10px;font-size:13px}input:not([type=checkbox]),textarea{width:100%;margin:5px 0 0}input[type=checkbox]{accent-color:var(--green);width:16px;height:16px;flex:none;margin:0}textarea{resize:vertical;font:14px/1.6 ui-monospace,monospace;overflow-wrap:anywhere}input:focus,textarea:focus,button:focus-visible{outline:2px solid #278977;outline-offset:2px}label{display:block;font-size:13px;font-weight:600}label input,label textarea{font-size:15px;font-weight:400;color:#142f28}small{font-size:13px;display:block}section,details{border:1px solid var(--line);border-radius:17px;background:#fffefa;padding:21px}.grid{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);gap:17px}.stack{display:flex;flex-direction:column;gap:17px;min-width:0}.felt{background:radial-gradient(ellipse at 45% 0,#155e50,#063c35 95%);color:#fffef7;padding:22px 24px;border-radius:17px 17px 0 0}.felt .eyebrow{color:#b6dace}.felt .between{border-bottom:1px solid #ffffff2b;padding-bottom:13px}.piles{justify-content:space-around;align-items:start;text-align:center;padding:20px 0 5px;gap:20px}.piles>div{min-width:0}.cards{justify-content:center;margin:12px auto 0;flex-wrap:wrap;gap:6px}.card{position:relative;color:#152d32;display:inline-block;width:54px;height:76px;border-radius:6px;background:#fffdf8;border:1px solid #eeeae3;box-shadow:0 3px 5px #00150d44;text-align:left;padding:5px 6px;font:bold 19px/1 Georgia}.card i{position:absolute;bottom:5px;right:7px;font:32px/1 Georgia}.red{color:var(--red)}.back{background:repeating-linear-gradient(45deg,#8bb5a8 0 1px,transparent 1px 6px),repeating-linear-gradient(-45deg,#8bb5a8 0 1px,#236358 1px 6px);border:4px solid #fffdf8}.total{font-size:14px;font-weight:600;color:#e7dbb7;margin-left:5px}.edit{padding:19px 22px}.panel{padding:0}.pair{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}.mt{margin-top:13px}.wide{width:100%}.badge{border-radius:6px;font-size:12px;padding:4px 8px;background:#f6e7bf;color:#6f5412;font-weight:600}.felt .badge{background:#ffffff20;color:#f5ead3}.metric{align-items:baseline;justify-content:space-between;margin:10px 0}.big{font:normal 44px/1.1 Georgia;letter-spacing:-1px;color:#075b4b}.score{font-size:25px;color:var(--green);font-weight:650}.bar{gap:0;overflow:hidden;border-radius:5px;height:11px;background:#edf1ee;margin:6px 0}.bar b{height:100%}.win{background:#0b8069}.push{background:#d9b765}.loss{background:#d99984}.legend{font-size:12px;flex-wrap:wrap;gap:14px;color:#465957}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.choice{margin-top:16px}.choice .between{font-weight:600}.note{background:#eef3ef;border-radius:9px;padding:11px 13px;font-size:13px;color:#30584d;margin-top:16px}.outcomes{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.outcomes button{flex:1;min-width:87px;text-align:left;background:#f8faf6}.outcomes button:hover{background:#e3f1e8}.outcomes strong{font: bold 21px Georgia}.outcomes small{font-size:12px;margin-top:4px}.sectionTitle{margin-bottom:12px}.sub{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}.tip{font-size:13px;color:var(--muted)}summary{cursor:pointer;font-weight:650}details p,details li{font-size:14px;color:#49605b;margin-top:10px}details ol{padding-left:20px}.log{gap:6px;flex-wrap:wrap}.log button{flex:1}.error{background:#ffefde;border:1px solid #f3d0a3;color:#713e22;border-radius:11px;padding:16px}.row{flex-wrap:wrap}#mapping{max-height:345px;overflow:auto;font-size:13px}.pos{display:grid;grid-template-columns:35px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.pos span{color:#64736e}video{display:block;width:100%;max-height:360px;background:#142e26;border-radius:9px}footer{padding:20px 0 34px;font-size:12px;color:#53635e} [hidden]{display:none!important}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.left,.right{display:contents}.panel{order:0}#result{order:1}#forecast{order:2}#setup{order:3}#positions{order:4}#rules{order:5}main,header{width:min(94%,560px)}.intro{margin-top:19px}.tabs{width:100%;margin-top:5px}.tabs button{flex:1}.brand{font-size:27px}.hideSmall{display:none}.edit,section,details,.felt{padding:16px}.panel{padding:0}.card{width:45px;height:65px;font-size:16px}.card i{font-size:26px}.big{font-size:36px}.score{font-size:21px}.piles{gap:6px}header{padding:12px 0}.pair{grid-template-columns:1.25fr 1fr}}
+
+.uncertainty{padding:12px;border-radius:10px}
+.uncertainty summary,.counts summary{font-size:14px}
+.counts{padding:14px;border-radius:12px;background:#eef3ef;font-size:13px;color:#23483e}
+.counts details{border-radius:9px;padding:10px}
+.counts table{border-collapse:collapse;width:100%;font-size:13px}
+.counts td,.counts th{text-align:right;border-bottom:1px solid var(--line);padding:5px}
+.counts th:first-child,.counts td:first-child{text-align:left}
+.weightbar{display:flex;height:7px;background:#d9b765;border-radius:8px;margin:12px 0 6px;overflow:hidden}
+.weightbar span{height:100%;background:#0b8069}
+.counts small{display:block;font-size:12px;margin-top:6px}
+
+</style></head>
+<body><header><div class="row"><span class="logo" aria-hidden="true"></span><span class="brand">Riffle</span><span class="eyebrow hideSmall">Blackjack lab</span></div><div class="row"><a href="lab.html">Prediction lab</a><button class="sm" id="fresh">Reset deck</button><button class="sm" id="demo">Load example</button></div></header>
+<main><div class="between intro"><div><h1>Play the next card</h1><p class="muted">Compare hit and stand for the best chance of winning.</p></div><div class="tabs"><button id="track">Tracked riffle</button><button id="random">Random deck</button></div></div>
+<div class="grid">
+<div class="stack left">
+<section class="panel"><div class="felt"><div class="between"><span class="eyebrow">Single deck • Heads up</span><span class="badge" id="status">Example hand</span></div>
+<div id="table" class="piles"></div></div>
+<div class="edit"><div class="pair"><label>Your cards in order<input id="player" autocomplete="off" placeholder="10S 6H"></label><label>Dealer upcard<input id="up" autocomplete="off" placeholder="10D"></label></div>
+<label class="mt">Cards dealt before this hand, in order<input id="prior" autocomplete="off" placeholder="Optional, e.g. 2C 9D AS"></label>
+<small class="mt">Use spaces between cards. S, H, D and C indicate suits. A rank alone also works.</small>
+<label class="row mt" style="flex-wrap:nowrap"><input type="checkbox" id="peek">Dealer has checked and ruled out blackjack</label>
+<button class="primary wide mt" id="run">Calculate hand</button></div></section>
+<section id="setup"><div class="between sectionTitle"><h2>Shuffle record</h2><button class="sm" id="resetOrder">Ordered deck</button></div>
+<div class="tip">Start with one known deck, top to bottom. Move the top packet to the left. Keep both packets face down.</div>
+<label class="mt">Starting order<textarea id="order" rows="3" spellcheck="false"></textarea></label>
+<div class="pair mt"><label>Cards on left<input type="number" id="split" min="1" max="51" value="26"></label><label>Cut after riffle<input type="number" id="cut" min="0" max="51" value="0"></label></div>
+<small class="mt">For the cut, enter how many top cards moved to the bottom.</small>
+<label class="mt">Estimated accuracy of lowercase marks (%)<input id="confidence" type="number" min="50" max="99.9" step="0.1" value="90"></label><details class="mt uncertainty"><summary>Tracking errors and fallback</summary>
+<small class="mt">Set these before locking. These are assumptions. Use zero tolerances for known packet sizes and cuts.</small>
+<div class="pair mt">
+<label>Split error (± cards)<input id="splitRadius" type="number" value="0" min="0" max="2"></label>
+<label>Cut error (± cards)<input id="cutRadius" type="number" value="0" min="0" max="3"></label>
+</div><div class="pair mt">
+<label>Miss or double (% each)<input id="slip" type="number" value="2" min="0" max="5" step=".1"></label>
+<label>Fallback prior (%)<input id="fallback" type="number" value="10" min="0" max="100" step=".1"></label>
+</div>
+<small class="mt">At 2% each, a real card can produce zero, one or two events with probabilities 2%, 96% and 2%. A complete scan can have 48–56 events. Keep running drift within four. For a partial recording, set the event error rate to zero and use ? for missing positions.</small>
+<small class="mt">Fallback is the initial probability that only the unseen inventory is useful. Reveals update it. Set 100% for inventory alone. Set all four fields to zero for strict tracking.</small></details><div class="between mt"><label for="pattern">Packet sequence</label><select id="direction" class="sm" aria-label="Release direction"><option value="bottom">First drop first</option><option value="top">Top card first</option></select></div>
+<textarea id="pattern" aria-label="Packet sequence" rows="2" spellcheck="false" placeholder="L R R L ? L ..."></textarea>
+<div class="between"><small id="counts"></small><button class="sm" id="clear">Clear marks</button></div>
+<p class="tip mt">For a tabletop riffle, the first card to fall ends up on the bottom. Enter one mark per card. Use lowercase l or r for estimates and ? for an unknown side. Unmarked positions stay unknown.</p>
+<div class="log mt"><button data-mark="L">L · Left</button><button data-mark="R">R · Right</button><button data-mark="?">? · Unsure</button><button id="undo">Undo</button></div>
+<div class="sub"><h3>Review a shuffle video</h3><small>Optional manual review. The video stays on this device. Record the packet marks yourself as you step through it.</small>
+<input type="file" id="file" accept="video/*" aria-label="Open local video">
+<div id="movie" class="mt" hidden><video controls id="video" playsinline preload="metadata"></video><div class="log mt"><select id="fps" aria-label="Playback frame rate"><option  value="24">24 fps</option><option  value="25">25 fps</option><option selected value="30">30 fps</option><option  value="60">60 fps</option><option  value="120">120 fps</option><option  value="240">240 fps</option></select><button id="prev">−1 frame</button><button id="next">+1 frame</button></div><small id="clock" class="mt"></small><small>Choose the file’s playback frame rate. Seeking is approximate.</small><div class="log mt"><button data-mark="L">Left</button><button data-mark="R">Right</button><button data-mark="?">Unsure</button><button id="back">Undo</button></div></div></div>
+<button class="primary wide mt" id="apply">Apply shuffle and calculate</button></section>
+</div>
+<div class="stack right"><section id="result" aria-live="polite"></section><section id="forecast"></section>
+<details id="positions"><summary>Remaining deck by position · top five</summary><p>Each row shows the most likely cards at that position before any more cards are observed. Rows are related. Picking the top card in each row can produce duplicates.</p><div id="mapping" class="mt"></div></details>
+<details id="rules"><summary>How to use the model</summary><ol>
+<li>Select Reset deck to clear the example. Choose a random deck or one recorded riffle. For a riffle, enter the exact starting order, split and release marks. A partial sequence must start at the selected end. Only mark a missed drop with ? if you know where it happened. The calculator accepts up to 34 exposed cards so the draw tree has enough cards left.</li>
+<li>Enter the earlier cards in actual deal order, including previously revealed dealer cards. Use a single player. The deal goes to you, dealer up, you, dealer down, then any hits. The hidden card is reserved automatically.</li>
+<li>Check the dealer box only when a peek has ruled out a natural. Append each hit to your cards or click its forecast. To model the next round, include the entire previous deal in the earlier cards field.</li>
+</ol><h3 class="sub">What the percentages mean</h3>
+<p>All interleavings start equally likely. Uppercase marks are certain. Lowercase marks are weighted by the accuracy setting. The model discards sequences that disagree with visible cards and the dealer check. A ? is one unclassified event. Split and cut tolerances cover small errors only. Multiple shuffles invalidate tracked probabilities. Even 100% is conditional on the record.</p>
+<p>Random mode uses sampling without replacement from a single deck, calculated by enumerating possible draws. Hit assumes you choose again after seeing each new card. The goal is the highest chance of a win, with more pushes breaking ties. Equal outcomes favor standing.</p>
+<p>The dealer stands on all 17s. A two-card blackjack beats other 21s. Only hit and stand are compared. Splits, doubling, insurance, surrender and payouts are outside this model. The example is constructed for practice.</p></details>
+</div></div><footer>Offline practice tool &nbsp; • &nbsp; No camera access or uploads &nbsp; • &nbsp; Results depend on your shuffle record</footer></main>
+<script src="alignment.js"></script><script src="engine.js"></script><script src="counts.js"></script>
+<script>
+const demoL="TS 6H 5D KC 3C".split(" "),demoR="TD 7C QH 9C 2H".split(" "),rest=deck.filter(c=>![...demoL,...demoR].includes(c));
+const example=[...demoL,...rest.slice(0,21),...demoR,...rest.slice(21)];
+const examplePattern="LRLR????"+"LR".repeat(21)+"RR";
+
+const $=id=>document.getElementById(id);
+const red=c=>/[HD]$/.test(c)?"red":"";
+const pct=p=>p>0&&p<.0005?"<0.1%":p<1-1e-10&&p>.9995?">99.9%":(p*100).toFixed(1).replace(/\.0$/,"")+"%";
+const card=c=>'<span class="card '+red(c)+'">'+face(c[0])+'<i>'+face(c.slice(1))+'</i></span>';
+let mode="track",exampleOn=true,latest,vidURL;
+function markString(){return $("pattern").value.replace(/[\s,]/g,"")}
+function counter(){
+ const a=markString();
+ $("counts").textContent=a.length+"/52  ·  "+[..."LRlr?"].map(c=>c+" "+[...a].filter(x=>x===c).length).join("  ·  ");
+}
+function get(){
+ const g={mode,prior:parse($("prior").value),player:parse($("player").value),up:parse($("up").value),peek:$("peek").checked};
+ if(mode==="track"){
+  const a=markString();
+  Object.assign(g,{...settings(),order:parse($("order").value,true),split:$("split").valueAsNumber,cut:$("cut").valueAsNumber,pattern:readPattern(a,$("direction").value,settings().slip,4),reliability:$("confidence").valueAsNumber/100});
+ }
+ return g;
+}
+function showTable(){
+ let p=[],d=[];
+ try{p=parse($("player").value);d=parse($("up").value)}catch{}
+ const zone=(name,cards,hidden)=>'<div><span class="eyebrow">'+name+'</span><span class="total">'+(cards.length?((!hidden&&soft(hand(cards)))?"Soft ":"")+total(hand(cards)):"")+'</span><div class="cards">'+cards.map(card).join("")+(hidden||!cards.length?'<span class="card back" aria-label="Unknown card"></span>':"")+'</div></div>';
+ $("table").innerHTML=zone("You",p,false)+zone("Dealer",d,true);
+ $("status").textContent=exampleOn?"Practice example":mode==="track"?"Recorded riffle":"Random deck";
+}
+function choice(title,odds){
+ if(!odds)return "";
+ return '<div class="choice"><div class="between"><span>'+title+'</span><span>'+pct(odds[0])+' win</span></div><div class="bar">'+odds.map((p,i)=>'<b class="'+["win","push","loss"][i]+'" style="width:'+(p*100)+'%"></b>').join("")+'</div><div class="legend">'+odds.map((p,i)=>'<span><i class="dot '+["win","push","loss"][i]+'"></i>'+["Win","Push","Loss"][i]+" "+pct(p)+'</span>').join("")+'</div></div>';
+}
+function render(g,a){
+ const t=total(hand(g.player)),h=hand(g.player);
+ const delta=a.hit?Math.abs(a.hit[0]-a.stand[0]):0;
+ const msg=!a.hit?"Your total is 21.":delta<1e-10?"Same win chance. More pushes break a tie.":(delta<.0005?"Less than 0.1":(delta*100).toFixed(1))+" percentage points higher chance of winning.";
+ let note=mode==="track"?"Conditional on the recorded riffle. A wrong mark can change the outcome.":"All unseen orders that fit the observations are equally likely.";
+ if(mode==="track"){
+  const b=randomDeck(g);note='<b>Random deck comparison</b><br>'+b.action+' gives '+pct(b.best[0])+' wins with the same exposed cards. '+(b.hit&&Math.abs(b.hit[0]-b.stand[0])<1e-10?"Win rates tie. ":"")+'The tracked odds depend on correct marks.';
+ }
+ $("result").innerHTML='<div class="between"><span class="eyebrow">Best chance to win</span><span class="badge">'+(mode==="track"?"One riffle":"Random deck")+'</span></div><div class="metric"><span class="big">'+a.action+'</span><span class="score">'+pct(a.best[0])+' win</span></div><small>'+msg+'</small>'+choice("Hit",a.hit)+choice("Stand",a.stand)+'<div class="note">'+note+'</div><small class="mt">Hit includes later hit or stand decisions. This compares win rates only, without considering payouts.</small>';
+ const bust=sum(a.next.map(([c,w])=>total(plus(h,val(c)))>21?w:0));
+ let entries=a.next;
+ if(mode==="random"){
+  const map=new Map;
+  for(let [c,w] of entries)map.set(c[0],(map.get(c[0])||0)+w);
+  entries=[...map].sort((x,y)=>y[1]-x[1]);
+ }
+ const ten=sum(a.next.map(([c,w])=>val(c)===10?w:0));
+ $("forecast").hidden=false;
+ $("forecast").innerHTML='<div class="between"><h2>Next draw</h2>'+(t<21?'<strong class="red">'+pct(bust)+' bust risk</strong>':'')+'</div><small class="mt">'+(mode==="track"?"Exact card":"Rank")+' probabilities after reserving the dealer’s hole card.'+(t<21?' Top draws shown. Select a draw or type any actual card into your hand.':'')+'</small><div class="outcomes">'+entries.slice(0,12).map(([c,w])=>'<button data-draw="'+c+'" '+(t>=21?"disabled":"")+'><div class="between"><strong class="'+red(c)+'">'+face(c)+'</strong><span>'+pct(w)+'</span></div><small>'+(t>=21?"Next card":total(plus(h,val(c)))>21?"Bust":"Total "+total(plus(h,val(c))))+'</small></button>').join("")+'</div><div class="between sub"><span class="tip">Any ten-value card (10, J, Q, K)</span><b>'+pct(ten)+'</b></div>'+(g.player.length>2?'<button class="mt sm" id="undohit">Undo last hit</button>':'');
+ $("result").innerHTML+=inventoryPanel(g.prior.concat(g.player,g.up),a,pct,true);
+ $("positions").hidden=mode!=="track"; $("mapping").innerHTML="";
+ if($("positions").open)mapping();
+}
+function mapping(){
+ if(!latest?.rows||$("mapping").children.length)return;
+ $("mapping").innerHTML=latest.rows().map((r,i)=>'<div class="pos"><span>#'+(i+1)+'</span><div>'+r.slice(0,5).map(([c,p])=>'<b class="'+red(c)+'">'+face(c)+'</b> '+pct(p)).join(" &nbsp; ")+'</div></div>').join("");
+}
+$("positions").ontoggle=()=>{if($("positions").open)mapping()};
+function empty(msg,error=false){
+ latest=null;$("forecast").hidden=true;$("positions").hidden=true;
+ $("result").innerHTML='<h2>'+(error?"Check the record":"Ready to calculate")+'</h2><div class="mt '+(error?"error":"note")+'"></div>';
+ $("result").lastChild.textContent=msg;
+}
+function update(){
+ counter();showTable();
+ try{const g=get();latest=analyze(g);render(g,latest)}
+ catch(e){empty(e.message,true)}
+}
+function dirty(){
+ exampleOn=false;counter();showTable();empty("Your inputs changed. Calculate again to update the odds.");
+}
+function switchMode(m){
+ mode=m;
+ for(let id of ["track","random"]){$(id).classList.toggle("on",m===id);$(id).setAttribute("aria-pressed",String(m===id))}
+ $("setup").hidden=m!=="track";update();
+}
+function reset(isDemo){
+ setSettings(isDemo?{}:{slip:.02,fallback:.10});
+ exampleOn=isDemo;
+ $("player").value=isDemo?"10S 6H":"";
+ $("up").value=isDemo?"10D":"";
+ $("prior").value="";$("peek").checked=isDemo;
+ $("order").value=pretty(isDemo?example:deck);
+ $("pattern").value=isDemo?examplePattern:"";
+ $("direction").value=isDemo?"top":"bottom";
+ $("split").value=26;$("cut").value=0;
+ switchMode(isDemo?"track":mode);
+ if(!isDemo){empty(mode==="track"?"Enter your cards and the dealer upcard. Add the shuffle record below, or switch to Random deck.":"Enter your cards and the dealer upcard.");$("player").focus()}
+}
+$("demo").onclick=()=>reset(true);
+$("fresh").onclick=()=>reset(false);
+$("track").onclick=()=>switchMode("track");$("random").onclick=()=>switchMode("random");
+$("run").onclick=$("apply").onclick=update;
+$("resetOrder").onclick=()=>{$("order").value=pretty(deck);dirty()};
+$("clear").onclick=()=>{$("pattern").value="";dirty()};
+$("undo").onclick=$("back").onclick=()=>{$("pattern").value=markString().slice(0,-1);dirty()};
+for(let el of document.querySelectorAll("[data-mark]"))el.onclick=()=>{if(markString().length<(settings().slip?56:52)){$("pattern").value=markString()+el.dataset.mark;dirty()}};
+for(let id of [...trackingFields,"prior","player","peek","up","pattern","split","cut","order","direction","confidence"]){
+ $(id).addEventListener("input",dirty);
+ $(id).addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT"){e.preventDefault();update()}})
+}
+$("forecast").onclick=e=>{
+ const b=e.target.closest("button");if(!b||b.disabled)return;
+ let cs=parse($("player").value);if(b.id==="undohit")cs.pop();else cs.push(b.dataset.draw);
+ $("player").value=pretty(cs);update();
+};
+const v=$("video");
+$("file").onchange=()=>{
+ const f=$("file").files[0];if(!f)return;
+ if(vidURL)URL.revokeObjectURL(vidURL);
+ vidURL=URL.createObjectURL(f);v.src=vidURL;$("movie").hidden=false;
+ $("clock").textContent="Loading video…";
+};
+v.onerror=()=>{$("clock").textContent="This browser cannot play the file. Try an H.264 MP4."};
+v.ontimeupdate=v.onloadedmetadata=()=>{$("clock").textContent=v.currentTime.toFixed(3)+" s"};
+for(let id of ["prev","next"])$(id).onclick=()=>{if(Number.isFinite(v.duration)){v.pause();v.currentTime=Math.min(v.duration,Math.max(0,v.currentTime+(id==="prev"?-1:1)/Number($("fps").value)))}};
+reset(true);
+
+const transfer=new URLSearchParams(location.hash.slice(1));
+if(transfer.has("order")){
+  reset(false);
+  for(const key of [...trackingFields,"order","split","cut","pattern","confidence","direction","prior"]){
+    if(transfer.has(key))$(key).value=transfer.get(key);
+  }
+  $("peek").checked=false;
+  dirty();
+  empty("Shuffle loaded. Enter your hand and the dealer upcard in deal order.");
+}
+
+</script>
+</body></html>
