@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Riffle · Prediction lab</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#182e2b;font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--green:#076654;--line:#dadfd9;--muted:#566963;--red:#b73e33;font-variant-numeric:tabular-nums}
+main,header{width:min(1130px,94%);margin:auto}header,.row,.between,.tabs,.piles,.cards,.actions,.metric,.bar,.legend,.log{display:flex;align-items:center;gap:10px}.between,header{justify-content:space-between}header{padding:21px 0;border-bottom:1px solid #d3d8d1}.brand{font:italic bold 32px Georgia;letter-spacing:-1.6px}.logo{width:37px;height:38px;position:relative;margin-right:3px}.logo:before,.logo:after{position:absolute;content:"";width:23px;height:31px;background:#83baa4;transform:rotate(-19deg);top:3px;left:2px;border-radius:5px}.logo:after{content:"♠";background:#095747;left:11px;top:2px;transform:rotate(10deg);color:white;text-align:center;font:20px/32px Georgia;border:2px solid #f5f4ef}
+h1,h2,h3,p{margin:0}h1{font:normal clamp(30px,4.5vw,46px)/1.08 Georgia;letter-spacing:-1.6px}h2{font-size:19px;letter-spacing:-.5px}h3{font-size:15px}.eyebrow,.muted,small,label{color:var(--muted)}.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase}.intro{margin:28px 0 22px;flex-wrap:wrap}.intro p{margin-top:8px}.tabs{padding:4px;background:#e5e9e3;border-radius:11px;gap:2px}button,input,select,textarea{font:inherit;color:inherit;border:1px solid #cad4ce;border-radius:8px;background:#fff;padding:9px 12px;min-width:0}button{cursor:pointer;font-weight:600;font-size:14px}button:hover{border-color:#0a6655;background:#edf5ef}button:disabled{opacity:.45;cursor:default}button.primary,.tabs .on{background:var(--green);color:white;border-color:var(--green)}button.primary:hover{background:#064d41}.tabs button{border:0;background:transparent}.sm{padding:6px 10px;font-size:13px}input:not([type=checkbox]),textarea{width:100%;margin:5px 0 0}input[type=checkbox]{accent-color:var(--green);width:16px;height:16px;flex:none;margin:0}textarea{resize:vertical;font:14px/1.6 ui-monospace,monospace;overflow-wrap:anywhere}input:focus,textarea:focus,button:focus-visible{outline:2px solid #278977;outline-offset:2px}label{display:block;font-size:13px;font-weight:600}label input,label textarea{font-size:15px;font-weight:400;color:#142f28}small{font-size:13px;display:block}section,details{border:1px solid var(--line);border-radius:17px;background:#fffefa;padding:21px}.grid{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);gap:17px}.stack{display:flex;flex-direction:column;gap:17px;min-width:0}.felt{background:radial-gradient(ellipse at 45% 0,#155e50,#063c35 95%);color:#fffef7;padding:22px 24px;border-radius:17px 17px 0 0}.felt .eyebrow{color:#b6dace}.felt .between{border-bottom:1px solid #ffffff2b;padding-bottom:13px}.piles{justify-content:space-around;align-items:start;text-align:center;padding:20px 0 5px;gap:20px}.piles>div{min-width:0}.cards{justify-content:center;margin:12px auto 0;flex-wrap:wrap;gap:6px}.card{position:relative;color:#152d32;display:inline-block;width:54px;height:76px;border-radius:6px;background:#fffdf8;border:1px solid #eeeae3;box-shadow:0 3px 5px #00150d44;text-align:left;padding:5px 6px;font:bold 19px/1 Georgia}.card i{position:absolute;bottom:5px;right:7px;font:32px/1 Georgia}.red{color:var(--red)}.back{background:repeating-linear-gradient(45deg,#8bb5a8 0 1px,transparent 1px 6px),repeating-linear-gradient(-45deg,#8bb5a8 0 1px,#236358 1px 6px);border:4px solid #fffdf8}.total{font-size:14px;font-weight:600;color:#e7dbb7;margin-left:5px}.edit{padding:19px 22px}.panel{padding:0}.pair{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}.mt{margin-top:13px}.wide{width:100%}.badge{border-radius:6px;font-size:12px;padding:4px 8px;background:#f6e7bf;color:#6f5412;font-weight:600}.felt .badge{background:#ffffff20;color:#f5ead3}.metric{align-items:baseline;justify-content:space-between;margin:10px 0}.big{font:normal 44px/1.1 Georgia;letter-spacing:-1px;color:#075b4b}.score{font-size:25px;color:var(--green);font-weight:650}.bar{gap:0;overflow:hidden;border-radius:5px;height:11px;background:#edf1ee;margin:6px 0}.bar b{height:100%}.win{background:#0b8069}.push{background:#d9b765}.loss{background:#d99984}.legend{font-size:12px;flex-wrap:wrap;gap:14px;color:#465957}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.choice{margin-top:16px}.choice .between{font-weight:600}.note{background:#eef3ef;border-radius:9px;padding:11px 13px;font-size:13px;color:#30584d;margin-top:16px}.outcomes{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.outcomes button{flex:1;min-width:87px;text-align:left;background:#f8faf6}.outcomes button:hover{background:#e3f1e8}.outcomes strong{font: bold 21px Georgia}.outcomes small{font-size:12px;margin-top:4px}.sectionTitle{margin-bottom:12px}.sub{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}.tip{font-size:13px;color:var(--muted)}summary{cursor:pointer;font-weight:650}details p,details li{font-size:14px;color:#49605b;margin-top:10px}details ol{padding-left:20px}.log{gap:6px;flex-wrap:wrap}.log button{flex:1}.error{background:#ffefde;border:1px solid #f3d0a3;color:#713e22;border-radius:11px;padding:16px}.row{flex-wrap:wrap}#mapping{max-height:345px;overflow:auto;font-size:13px}.pos{display:grid;grid-template-columns:35px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.pos span{color:#64736e}video{display:block;width:100%;max-height:360px;background:#142e26;border-radius:9px}footer{padding:20px 0 34px;font-size:12px;color:#53635e} [hidden]{display:none!important}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.left,.right{display:contents}.panel{order:0}#result{order:1}#forecast{order:2}#setup{order:3}#positions{order:4}#rules{order:5}main,header{width:min(94%,560px)}.intro{margin-top:19px}.tabs{width:100%;margin-top:5px}.tabs button{flex:1}.brand{font-size:27px}.hideSmall{display:none}.edit,section,details,.felt{padding:16px}.panel{padding:0}.card{width:45px;height:65px;font-size:16px}.card i{font-size:26px}.big{font-size:36px}.score{font-size:21px}.piles{gap:6px}header{padding:12px 0}.pair{grid-template-columns:1.25fr 1fr}}
+
+.uncertainty{padding:12px;border-radius:10px}
+.uncertainty summary,.counts summary{font-size:14px}
+.counts{padding:14px;border-radius:12px;background:#eef3ef;font-size:13px;color:#23483e}
+.counts details{border-radius:9px;padding:10px}
+.counts table{border-collapse:collapse;width:100%;font-size:13px}
+.counts td,.counts th{text-align:right;border-bottom:1px solid var(--line);padding:5px}
+.counts th:first-child,.counts td:first-child{text-align:left}
+.weightbar{display:flex;height:7px;background:#d9b765;border-radius:8px;margin:12px 0 6px;overflow:hidden}
+.weightbar span{height:100%;background:#0b8069}
+.counts small{display:block;font-size:12px;margin-top:6px}
+
+</style><style>
+a{color:#076654;font-size:14px;font-weight:600;text-decoration:none}
+a:hover{text-decoration:underline}fieldset{border:none;margin:0;padding:0;min-width:0}
+#picks{display:flex;align-items:flex-end;justify-content:center;gap:7%;min-height:180px;text-align:center;padding-top:24px}
+#picks .card{display:block;margin:0 auto 10px}#picks .first .card{width:75px;height:104px;font-size:26px;transform:rotate(-4deg)}
+#picks .first i{font-size:42px}#picks .first b{font-size:25px;color:#f8e1aa}
+#picks .card{text-align:left}#notice:empty{display:none}#notice{font-size:14px}
+#summary>.between{padding:8px 0;border-bottom:1px solid var(--line)}
+#frame{width:100%;cursor:crosshair;margin-top:10px}
+#history,#suggestions{max-height:240px;overflow:auto}#suggestions button{margin:2px}
+table{width:100%;font-size:14px;border-collapse:collapse}th,td{text-align:right;padding:9px 4px;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{text-align:left}th{font-size:12px;color:#50655e} #stats b{color:#076654}
+@media(max-width:780px){header,.between{flex-wrap:wrap}header button{padding:6px}header .row{gap:6px}.stack{display:contents}.grid>div:first-child>section{order:0}.grid>div:nth-child(2)>section{order:1}details{order:2}.pair{grid-template-columns:1fr 1fr}#picks{min-height:148px}}
+
+</style>
+</head><body>
+<header><div class="row"><span class="logo" aria-hidden="true"></span><span class="brand">Riffle</span><span class="eyebrow hideSmall">Prediction lab</span></div>
+<div class="row"><a href="index.html">Replay ↗</a><a href="blackjack.html" id="blackjack">Blackjack ↗</a><button id="sample">Example</button><button id="new">New trial</button></div></header>
+<main>
+<div class="between intro"><div><h1>What comes next?</h1><p class="muted">Record one riffle. Lock your forecast. Turn over a card.</p></div><span class="badge" id="state">Synthetic example</span></div>
+<div class="grid">
+<div class="stack">
+<section>
+<div class="between"><h2>Shuffle record</h2><div class="row"><button class="sm" id="jump">Review video</button><button class="sm" id="ordered">Reset order</button></div></div>
+<small class="mt">Start with a known, face-down deck. Put the top packet on your left. Keep the order in each packet intact.</small>
+<fieldset id="inputs">
+<label class="mt">Starting deck · top first<textarea rows="3" id="order" spellcheck="false"></textarea></label>
+<div class="pair mt"><label>Left packet size<input id="split" type="number" value="26" min="1" max="51"></label><label>Top cards cut to bottom<input id="cut" type="number" min="0" max="51" value="0"></label></div>
+<div class="between mt"><label for="pattern">Release marks</label><select id="direction" class="sm" aria-label="Mark direction"><option value="bottom">First drop first</option><option value="top">Top card first</option></select></div>
+<textarea id="pattern" aria-label="Packet marks" rows="2" spellcheck="false" placeholder="l r r ? l r …"></textarea>
+<div class="between"><small id="count"></small><button class="sm" id="clear">Clear</button></div>
+<div class="log mt"><button data-side="l">Left</button><button data-side="r">Right</button><button data-side="?">Unsure</button><button id="undo">Undo</button></div>
+<small class="mt">Use <b>l / r</b> for estimates, <b>L / R</b> for certain calls and <b>?</b> for one unresolved card. In a tabletop riffle the first drop lands on the bottom. Blank slots stay unknown.</small>
+<div class="between mt"><label for="accuracy">Assumed accuracy of l / r</label><b id="label"></b></div>
+<input type="range" style="accent-color:#076654" id="accuracy" min="50" max="99" value="90">
+<details class="mt uncertainty"><summary>Tracking errors and fallback</summary>
+<small class="mt">Set these before locking. These are assumptions. Use zero tolerances for known packet sizes and cuts.</small>
+<div class="pair mt">
+<label>Split error (± cards)<input id="splitRadius" type="number" value="0" min="0" max="2"></label>
+<label>Cut error (± cards)<input id="cutRadius" type="number" value="0" min="0" max="3"></label>
+</div><div class="pair mt">
+<label>Miss or double (% each)<input id="slip" type="number" value="2" min="0" max="5" step=".1"></label>
+<label>Fallback prior (%)<input id="fallback" type="number" value="10" min="0" max="100" step=".1"></label>
+</div>
+<small class="mt">At 2% each, a real card can produce zero, one or two events with probabilities 2%, 96% and 2%. A complete scan can have 48–56 events. Keep running drift within four. For a partial recording, set the event error rate to zero and use ? for missing positions.</small>
+<small class="mt">Fallback is the initial probability that only the unseen inventory is useful. Reveals update it. Set 100% for inventory alone. Set all four fields to zero for strict tracking.</small></details><label class="mt">Already exposed · top first, full cards only<input id="seen" placeholder="Optional, e.g. AS 2H 10D" autocomplete="off"></label>
+</fieldset>
+<button id="run" class="primary mt wide">Calculate forecast</button>
+</section>
+<details id="review"><summary>Video assistant · experimental</summary>
+<p>Choose a clip trimmed to one shuffle, with the camera fixed. Mark the two release points. The scanner looks for local motion peaks and suggests a side for review. A peak can contain several cards or no card.</p>
+<button hidden style="display:none" id="demoClip">Load 52-pulse test clip</button>
+<small class="mt">This synthetic clip tests playback and side detection. It contains no real shuffle.</small>
+<input type="file" accept="video/*" id="file" aria-label="Open a local shuffle clip">
+<div hidden id="clip">
+<video class="mt" controls muted playsinline id="video"></video>
+<div class="pair mt"><label>File playback FPS<input id="rate" type="number" min="1" max="480" value="30"></label><label>Minimum peak gap (frames)<input id="gap" type="number" min="1" max="40" value="2"></label></div>
+<div class="log mt"><button id="prev">−1 frame</button><button id="next">+1 frame</button><button id="still">Set reference</button></div>
+<small class="mt">Pause with the packets in view. Select Set reference, then click the left release point followed by the right one on the image.</small>
+<canvas hidden id="frame" width="480" height="270"></canvas>
+<button class="wide mt" id="scan">Scan motion</button><small id="scanStatus" role="status" class="mt"></small>
+<div id="suggestions" class="mt"></div>
+<div hidden id="transfer"><label>Review and correct the release sequence<textarea id="draft" rows="2"></textarea></label>
+<small id="draftCount"></small><button id="use" class="mt wide">Replace marks with reviewed sequence</button></div>
+</div></details>
+<details><summary>Protocol and assumptions</summary>
+<p>Use a single standard deck. Enter the exact packet size and cut. Without a cut, the last releases determine the first cards. Review those first. Use suits S H D C and ranks A, 2–10, J, Q, K.</p>
+<p>This model gives all possible interleavings of the two packets equal prior weight. The slider is an assumption about independent mark errors. One missed drop can shift every later mark. Event recovery covers drift up to four. It cannot infer an unknown starting order or undo a second shuffle.</p>
+<p>Lock before you look. Every reveal conditions the next estimate. The trial log scores one exact guess per card, with ties broken in deck order. The no-marks forecast uses the same known packets and observations. Higher accuracy and lower Brier scores are better. Export before resetting.</p>
+</details>
+</div>
+<div class="stack">
+<section class="panel"><div class="felt"><div class="between"><span class="eyebrow">Next card</span><span id="position"></span></div><div id="picks" aria-live="polite"></div></div>
+<div class="edit"><div id="summary"></div><div class="mt" id="notice" role="status"></div>
+<button class="wide primary mt" id="lock">Lock prediction</button>
+<form id="reveal" hidden><label>Actual card<input id="actual" required autocomplete="off" placeholder="e.g. 7H"></label><button class="wide primary mt">Score and predict next</button></form>
+<button id="send" class="wide mt">Use this deck in blackjack ↗</button>
+</div></section>
+<section><div class="between"><h2>Trial log</h2><button class="sm" id="save" disabled>Export JSON</button></div>
+<div id="stats" class="mt"></div><div id="history"></div></section>
+<details id="future"><summary>Remaining deck by position · top five</summary><div id="mapping"></div></details>
+</div></div><footer>Runs locally. Video never leaves this browser. All probabilities depend on the input record.</footer>
+</main><script src="alignment.js"></script><script src="engine.js"></script><script src="counts.js"></script><script>
+"use strict";
+// Local luminance changes at two manually selected release points.
+// Subtract common motion to reduce lighting flicker. Keep ambiguous peaks.
+function regionDiff(a,b,width,height,point,radius){
+  let total=0,count=0;
+  const x=Math.round(point.x*width),y=Math.round(point.y*height);
+  for(let j=Math.max(0,y-radius);j<Math.min(height,y+radius);j++)
+    for(let i=Math.max(0,x-radius);i<Math.min(width,x+radius);i++){
+      const k=4*(j*width+i);
+      total+=Math.abs(.299*(a[k]-b[k])+.587*(a[k+1]-b[k+1])+.114*(a[k+2]-b[k+2]));
+      count++;
+    }
+  return total/Math.max(1,count);
+}
+function candidates(frames,gap=2){
+  if(!frames.length)return [];
+  const power=frames.map(f=>Math.max(f.left,f.right)-.65*Math.min(f.left,f.right));
+  const sorted=[...power].sort((a,b)=>a-b);
+  const background=sorted.length<4?0:sorted[Math.floor(sorted.length*.25)];
+  const floor=background+Math.max(2,.12*background);
+  const kept=[];
+  power.forEach((x,i)=>{
+    if(x<floor||x<(power[i-1]??0)||x<=(power[i+1]??0))return;
+    const {left,right,time}=frames[i];
+    const side=Math.abs(left-right)<.24*(left+right)?"?":left>right?"l":"r";
+    if(kept.length&&i-kept.at(-1).i<gap){
+      if(kept.at(-1).x>=x)return;
+      kept.pop();
+    }
+    kept.push({side,time,x,i});
+  });
+  return kept;
+}
+if(typeof module!=="undefined")module.exports={regionDiff,candidates};
+
+</script><script>
+"use strict";
+const el=id=>document.getElementById(id);
+const percent=x=>x<.0005&&x>0?"<0.1%":x>.9995&&x<1-1e-10?">99.9%":(x*100).toFixed(1).replace(/\.0$/,"")+"%";
+const msg=(str,error=false)=>{
+  el("notice").className=error?"mt error":"mt note";
+  el("notice").textContent=str;
+};
+const cardText=c=>'<span class="'+(/[HD]$/.test(c)?"red":"")+'">'+face(c)+'</span>';
+const rawMarks=()=>el("pattern").value.replace(/[\s,]/g,"");
+let example=true,locked=false,session=null,seen=[],row=[],baseline=[],entries=[],stamp;
+function edit(){
+  if(locked)return;
+  // Keep demo provenance until an explicit new trial.
+  session=null;
+  el("state").textContent=example?"Editing demo · use New trial for real data":"Editing";
+  el("position").textContent="";
+  el("picks").textContent="Calculate to update";
+  el("summary").textContent="";
+  el("mapping").textContent="";
+  el("count").textContent=rawMarks().length+" events for 52 cards";
+  el("label").textContent=el("accuracy").value+"%";
+  el("send").disabled=el("lock").disabled=true;
+  msg("");
+}
+function config(){
+  return {...settings(),order:parse(el("order").value,true),split:el("split").valueAsNumber,
+    cut:el("cut").valueAsNumber,pattern:readPattern(rawMarks(),el('direction').value,settings().slip,4),
+    reliability:el("accuracy").valueAsNumber/100};
+}
+function present(){
+  const data=session.config;
+  el("state").textContent=(example?"Synthetic example":"Your trial")+(locked?" · Locked":"");
+  el("position").textContent=seen.length<52?"Card "+(seen.length+1)+" of 52":"";
+  el("mapping").textContent="";
+  if(seen.length===52){
+    el("picks").textContent="Deck exhausted";
+    el("summary").textContent="Export the log to keep your results.";
+    el("reveal").hidden=true;
+    el("send").disabled=true;
+    msg("");return;
+  }
+  const estimate=projection(data,seen);row=estimate.row;
+  baseline=forecast(packetConfig(data),seen);
+  el("picks").innerHTML=row.slice(0,3).map(([c,p],i)=>
+    '<div class="'+(i===0?"first":"")+'"><span class="card '+(/[HD]$/.test(c)?"red":"")+'">'+face(c[0])+'<i>'+face(c.slice(1))+'</i></span><b>'+percent(p)+'</b></div>').join("");
+  const [rank,rp]=grouped(row,c=>c[0])[0], [value,vp]=grouped(row,val)[0];
+  el("summary").innerHTML=[
+    ["Most likely rank",face(rank)+" · "+percent(rp)],
+    ["Blackjack value",(value===1?"Ace":value)+" · "+percent(vp)],
+    ["No labels",face(baseline[0][0])+" · "+percent(baseline[0][1])],
+    ["Uniform random deck",percent(1/(52-seen.length))+" each"]
+  ].map(([l,r])=>'<div class="between"><small>'+l+'</small><b>'+r+'</b></div>').join("");
+  el("summary").innerHTML+=inventoryPanel(seen,estimate,percent);
+  el("send").disabled=seen.length>31;
+  el("lock").disabled=false;
+  msg((estimate.track===0?"Tracking dropped out. Check the order, cut and split. ":"")+(row.length>3?"Showing the top three. ":"")+
+    (row.length>1&&Math.abs(row[0][1]-row[1][1])<1e-10?"Tied predictions use standard deck order. ":"")+
+    (example&&!seen.length?"Synthetic trial. Use a known sequence to test the scoring. ": "Estimates depend on your tracking settings and the starting order. ")+
+    (locked?"The next guess is locked.":"Lock before looking at the card."));
+  stamp=new Date().toISOString();
+  if(el("future").open)positions();
+}
+function calculate(){
+  if(locked)return;
+  try{
+    seen=parse(el("seen").value,true);
+    session={version:3,modelVersion:"2.1.0",example,config:config(),initialSeen:seen.slice()};
+    present();
+  }catch(e){session=null;el("send").disabled=el("lock").disabled=true;msg(e.message,true)}
+}
+function positions(){
+  if(!session||session.conflict||seen.length>=52||el("mapping").children.length)return;
+  el("mapping").innerHTML=projection(session.config,seen).rows().map((items,i)=>
+    '<div class="pos"><span>#'+(seen.length+i+1)+'</span><div>'+items.slice(0,5).map(([c,p])=>cardText(c)+" "+percent(p)).join(" · ")+'</div></div>').join("");
+}
+el("future").ontoggle=()=>{if(el("future").open)positions()};
+function stats(){
+  el("save").disabled=!locked;
+  el("history").textContent="";
+  if(!entries.length){
+    el("stats").textContent=(locked?"Prediction locked. Enter the real card to score it.":"Lock before revealing the next card.")+" Resets before a first reveal in this tab (excluding demos) · "+abandoned;
+    return;
+  }
+  const avg=(model,key)=>sum(entries.map(e=>e[model][key]))/entries.length;
+  el("stats").innerHTML='<b>'+entries.length+(entries.length===1?' prediction':' predictions')+'</b><table><thead><tr><th>Score</th><th>With marks</th><th>No labels</th></tr></thead><tbody>'+
+    [["Exact card","exact"],["Top three","top3"],["Rank","rank"],["Blackjack value","value"],["Mean confidence","confidence"],["Brier ↓","brier"],["Log loss ↓","logLoss"]].map(([name,key])=>
+    "<tr><td>"+name+"</td>"+["model","blind"].map(m=>"<td>"+(["brier","logLoss"].includes(key)?avg(m,key).toFixed(3):percent(avg(m,key)))+"</td>").join("")+"</tr>").join("")+"</tbody></table>";
+  el("history").innerHTML='<table><thead><tr><th>Draw</th><th>Guess</th><th>Chance</th><th>Actual</th></tr></thead><tbody>'+
+    [...entries].reverse().map(e=>"<tr><td>"+e.position+"</td><td>"+cardText(e.prediction[0][0])+"</td><td>"+percent(e.model.confidence)+"</td><td>"+cardText(e.actual)+(e.model.exact?" ✓":" ×")+"</td></tr>").join("")+"</tbody></table>";
+}
+function reset(demo){
+  if(locked&&!confirm("Clear this log? Export first to keep your results."))return;
+  if(locked&&!example&&!entries.length)abandoned++;
+  locked=false;entries=[];seen=[];session=null;storeTrial();
+  for(const id of ["inputs","ordered","use","run"])el(id).disabled=false;
+  el("reveal").hidden=true;el("actual").value="";el("lock").hidden=false;
+  el("order").value=pretty(deck);el("split").value=26;el("cut").value=0;
+  el("pattern").value=demo?"lrlr?rllrrllr?llrrlr"+"lr".repeat(16):"";
+  el("direction").value=demo?"top":"bottom";
+  el("seen").value="";el("accuracy").value=90;
+  setSettings(demo?{}:{slip:.02,fallback:.10});edit();example=demo;stats();calculate();
+}
+el("inputs").oninput=edit;
+el("ordered").onclick=()=>{el("order").value=pretty(deck);edit()};
+el("clear").onclick=()=>{el("pattern").value="";edit()};
+el("undo").onclick=()=>{el("pattern").value=rawMarks().slice(0,-1);edit()};
+for(const b of document.querySelectorAll("[data-side]"))b.onclick=()=>{
+  if(rawMarks().length<(settings().slip?56:52)){el("pattern").value=rawMarks()+b.dataset.side;edit()}
+};
+el("sample").onclick=()=>reset(true);
+el("new").onclick=()=>reset(false);
+el("run").onclick=calculate;
+el("lock").onclick=()=>{
+  if(!session||locked)return;
+  locked=true;
+  for(const id of ["inputs","ordered","use","run"])el(id).disabled=true;
+  el("lock").hidden=true;el("reveal").hidden=false;
+  present();session.startedAt=stamp;storeTrial();stats();el("actual").focus();
+};
+el("reveal").onsubmit=e=>{
+  e.preventDefault();
+  if(!locked||session.conflict||seen.length===52)return;
+  try{
+    const cards=parse(el("actual").value,true);
+    check(cards.length===1&&!seen.includes(cards[0]),"Enter one new card including the suit, such as AS.");
+    const actual=cards[0];
+    entries.push({position:seen.length+1,lockedAt:stamp,revealedAt:new Date().toISOString(),
+      prediction:row,baseline,actual,model:score(row,actual),blind:score(baseline,actual)});
+    seen.push(actual);el("actual").value="";el("seen").value=pretty(seen);stats();
+    try{present()}catch(err){
+      el("picks").textContent="Record conflict";el("summary").textContent="";
+      el("mapping").textContent="";el("future").open=false;session.conflict=true;
+      el("reveal").hidden=true;el("send").disabled=true;
+      msg("The miss was counted. "+err.message+" Export this trial before starting another.",true);
+    }
+    storeTrial();if(!el("reveal").hidden)el("actual").focus();
+  }catch(err){msg(err.message,true)}
+};
+el("send").onclick=()=>{
+  if(!session)return;
+  const {order,split,cut,pattern,reliability}=session.config;
+  const query=new URLSearchParams({order:order.join(" "),split,cut,pattern,confidence:Math.round(reliability*100),direction:"top",prior:seen.join(" ")});
+  for(const k of trackingFields)query.set(k,el(k).value);
+  storeTrial();
+  location.href="blackjack.html#"+query;
+};
+el("save").onclick=()=>{
+  const blob=new Blob([JSON.stringify({...session,entries,abandonedBeforeReveal:abandoned},null,2)],{type:"application/json"});
+  const link=document.createElement("a");link.href=URL.createObjectURL(blob);
+  link.download="riffle-"+Date.now()+".json";link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+};
+el("jump").onclick=()=>{
+  el("review").open=true;
+  el("review").scrollIntoView({block:"start",behavior:"smooth"});
+};
+// A short-lived copy preserves the trial across same-tab navigation.
+const trialKey="riffle.trial.v3";
+let abandoned=0;
+function storeTrial(){
+  try{
+    sessionStorage.setItem(trialKey+".abandoned",String(abandoned));
+    if(session)sessionStorage.setItem(trialKey,JSON.stringify({session,entries,locked,stamp}));
+    else sessionStorage.removeItem(trialKey);
+  }catch{/* Local file URLs can disable storage. JSON export is independent. */}
+}
+el("blackjack").onclick=storeTrial;
+function restoreTrial(){
+  try{
+    const saved=JSON.parse(sessionStorage.getItem(trialKey));
+    abandoned=Number(sessionStorage.getItem(trialKey+".abandoned"))||0;
+    if(!saved)return false;
+    const cfg=saved.session.config;
+    const prefix=[...saved.session.initialSeen,...saved.entries.map(e=>e.actual)];
+    if(!saved.session.conflict&&prefix.length<52)forecast(cfg,prefix);
+    el("order").value=pretty(cfg.order);
+    el("split").value=cfg.split;el("cut").value=cfg.cut;
+    el("direction").value="top";el("pattern").value=cfg.pattern;
+    el("accuracy").value=Math.round(cfg.reliability*100);
+    el("seen").value=pretty(prefix);
+    setSettings(cfg);edit();example=saved.session.example;
+    seen=prefix;entries=saved.entries;session=saved.session;locked=saved.locked;
+    for(const id of ["inputs","ordered","use","run"])el(id).disabled=locked;
+    el("lock").hidden=locked;el("reveal").hidden=!locked;
+    if(session.conflict){
+      el("state").textContent=(example?"Synthetic example":"Your trial")+" · Locked";
+      el("picks").textContent="Record conflict";el("reveal").hidden=true;
+      msg("The miss was counted. Export this trial before starting another.",true);
+    }else present();
+    stamp=saved.stamp;stats();return true;
+  }catch{return false}
+}
+if(!restoreTrial())reset(true);
+
+</script><script>
+"use strict";
+const video=el("video"), canvas=el("frame"), pen=canvas.getContext("2d");
+let synthetic=false,objectUrl, reference, points=[], busy=false, stop=false;
+const statusLine=str=>el("scanStatus").textContent=str;
+const updateDraft=()=>{
+  const n=el("draft").value.replace(/[\s,]/g,"").length;
+  el("draftCount").textContent=n+" of 52 positions. "+(n===52?"Verify the side and count at every drop.":"48–56 marks supported with event recovery. Check for larger shifts.");
+};
+el("draft").oninput=updateDraft;
+el("file").onchange=()=>{
+  const file=el("file").files[0];
+  if(!file)return;
+  synthetic=false;
+  if(objectUrl)URL.revokeObjectURL(objectUrl);
+  video.src=objectUrl=URL.createObjectURL(file);
+  el("clip").hidden=false;el("transfer").hidden=canvas.hidden=true;
+  el("suggestions").textContent="";points=[];reference=null;
+  statusLine("Waiting for the first frame…");
+};
+el("demoClip").onclick=()=>{
+  synthetic=true;
+  el("file").value="";
+  el("clip").hidden=false;el("transfer").hidden=canvas.hidden=true;
+  el("suggestions").textContent="";points=[];reference=null;
+  el("rate").value=30;el("gap").value=2;
+  video.src="pulses.webm";
+  statusLine("Loading synthetic test…");
+};
+video.onloadeddata=()=>{
+  if(!synthetic)return statusLine("Pause on a clear frame and set the reference.");
+  el("still").click();
+  if(!reference)return;
+  points=[{x:.25,y:.5},{x:.75,y:.5}];
+  canvas.hidden=true;
+  statusLine("Both regions are preset. Select Scan motion to test 52 synthetic pulses.");
+};
+video.onerror=()=>statusLine("Unable to read this file. Try an H.264 MP4.");
+function seek(t){
+  video.pause();
+  if(!video.seeking&&Math.abs(t-video.currentTime)<.00001&&video.readyState>=2)return Promise.resolve();
+  return new Promise((resolve,reject)=>{
+    function finish(){
+      clearTimeout(timer);video.removeEventListener("seeked",finish);resolve();
+    }
+    const timer=setTimeout(()=>{
+      video.removeEventListener("seeked",finish);
+      reject(new Error("Seeking timed out. Try a shorter clip or convert to MP4."));
+    },5000);
+    video.addEventListener("seeked",finish);video.currentTime=t;
+  });
+}
+for(const id of ["prev","next"])el(id).onclick=()=>{
+  if(!Number.isFinite(video.duration))return;
+  const fps=el("rate").valueAsNumber;
+  if(!(fps>=1&&fps<=480))return statusLine("Set the playback frame rate first.");
+  seek(Math.max(0,Math.min(video.duration,video.currentTime+(id==="prev"?-1:1)/fps))).catch(e=>statusLine(e.message));
+};
+el("still").onclick=()=>{
+  if(video.readyState<2)return statusLine("Wait until the video loads.");
+  video.pause();points=[];
+  const scale=480/Math.max(video.videoWidth,video.videoHeight);
+  canvas.width=Math.round(video.videoWidth*scale);canvas.height=Math.round(video.videoHeight*scale);
+  canvas.hidden=false;
+  pen.drawImage(video,0,0,canvas.width,canvas.height);
+  try{reference=pen.getImageData(0,0,canvas.width,canvas.height)}
+  catch{reference=null;return statusLine("Frame access blocked. Use a local video in a supported browser.")}
+  statusLine("Click the left drop point, then the right.");
+};
+canvas.onclick=e=>{
+  if(!reference||busy)return;
+  if(points.length===2)points=[];
+  const box=canvas.getBoundingClientRect();
+  points.push({x:(e.clientX-box.left)/box.width,y:(e.clientY-box.top)/box.height});
+  pen.putImageData(reference,0,0);
+  points.forEach(({x,y},i)=>{
+    pen.strokeStyle=pen.fillStyle=i?"#ffbd60":"#62fff1";
+    pen.lineWidth=2;pen.font="bold 15px sans-serif";
+    pen.strokeRect(x*canvas.width-16,y*canvas.height-16,32,32);
+    pen.fillText(i?"R":"L",x*canvas.width-6,Math.max(16,y*canvas.height-19));
+  });
+  statusLine(points.length===1?"Now click the right drop point.":"Ready to scan. Click again to reset points.");
+};
+el("scan").onclick=async()=>{
+  if(busy){stop=true;return}
+  const fps=el("rate").valueAsNumber, gap=el("gap").valueAsNumber;
+  const count=Math.ceil(video.duration*fps);
+  if(points.length!==2)return statusLine("Select two release points on the reference image.");
+  if(!(fps>=1&&fps<=480&&Number.isInteger(gap)&&gap>=1&&gap<=40&&count>1&&count<=3000))
+    return statusLine("Check frame rate and gap. Trim the file to 2–3,000 playback frames.");
+  busy=true;stop=false;
+  const controls=["demoClip","file","rate","gap","prev","next","still"];
+  controls.forEach(id=>el(id).disabled=true);
+  el("scan").textContent="Cancel scan";video.controls=false;
+  el("transfer").hidden=true;el("suggestions").textContent="";
+  const buffer=document.createElement("canvas");
+  const w=buffer.width=canvas.width,h=buffer.height=canvas.height;
+  const ctx=buffer.getContext("2d",{willReadFrequently:true});
+  try{
+    const frames=[];let previous;
+    for(let i=0;i<count;i++){
+      if(stop)return statusLine("Scan cancelled.");
+      if(i%10===0)statusLine("Scanning frame "+(i+1)+" / "+count);
+      const time=Math.min((i+.45)/fps,video.duration-.0001);
+      await seek(time);
+      ctx.drawImage(video,0,0,w,h);
+      const current=ctx.getImageData(0,0,w,h).data;
+      if(previous){
+        const [left,right]=points.map(point=>regionDiff(previous,current,w,h,point,16));
+        frames.push({left,right,time});
+      }
+      previous=current;
+    }
+    const hits=candidates(frames,gap);
+    const short=count-1<1+51*Math.max(2,gap);
+    statusLine((short?"Too few frames to separate 52 peaks. Use slow-motion footage or reduce the gap. ":"")+hits.length+" motion peaks. Click a timestamp to check the footage. Verify every release.");
+    for(const hit of hits){
+      const button=document.createElement("button");
+      button.className="sm";
+      button.textContent=hit.side+" · "+hit.time.toFixed(3)+"s";
+      button.onclick=()=>seek(hit.time).catch(e=>statusLine(e.message));
+      el("suggestions").append(button);
+    }
+    el("draft").value=hits.map(h=>h.side).join("");updateDraft();
+    el("transfer").hidden=false;
+  }catch(e){statusLine(e.message)}
+  finally{
+    busy=false;controls.forEach(id=>el(id).disabled=false);
+    video.controls=true;el("scan").textContent="Scan motion";
+  }
+};
+el("use").onclick=()=>{
+  const draft=el("draft").value.replace(/[\s,]/g,"");
+  if(!/^[LRlr?]{48,56}$/.test(draft))return statusLine("Review the scan. Use 48–56 events, or correct the sequence manually.");
+  if(draft.length!==52&&!settings().slip)return statusLine("Enable a nonzero miss or double rate under Tracking errors, or correct to 52.");
+  if(locked)return;
+  el("pattern").value=draft;el("direction").value="bottom";
+  if(synthetic)setSettings({});
+  edit();example=example||synthetic;calculate();el("picks").scrollIntoView({block:"center"});
+};
+
+</script></body></html>
